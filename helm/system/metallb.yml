@@ -21,11 +21,11 @@ controller:
     runAsNonRoot: true
     runAsUser: 65534
     fsGroup: 65534
-  
+
 speaker:
   enabled: true
   logLevel: info
-  tolerateMaster: true
+  tolerateMaster: false
 
   memberlist:
     enabled: true
@@ -50,10 +50,10 @@ speaker:
   labels:
     pod-security.kubernetes.io/enforce: privileged
     pod-security.kubernetes.io/audit: privileged
-    pod-security.kubernetes.io/warn: privileged 
-  
+    pod-security.kubernetes.io/warn: privileged
+
 crds:
   enabled: true
 
 frrk8s:
-  enabled: true
+  enabled: false

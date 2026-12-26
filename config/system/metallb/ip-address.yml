@@ -5,4 +5,5 @@ metadata:
   namespace: metallb
 spec:
   addresses:
-  - 192.168.0.100-192.168.9.199
+    - 192.168.0.100-192.168.0.199
+
