@@ -5,4 +5,8 @@ metadata:
   namespace: metallb
 spec:
   ipAddressPools:
-  - first-pool
+    - first-pool
+  nodeSelectors:
+    - matchLabels:
+        kubernetes.io/hostname: worker1
+
