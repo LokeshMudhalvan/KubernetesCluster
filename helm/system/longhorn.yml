@@ -1,12 +1,8 @@
 persistence:
   defaultClassReplicaCount: 1
-  defaultDataLocality: best-effort
-  dataEngine: v2
+  defaultDataLocality: "best-effort"
 
-csi:
-  kubeletRootDir: "/var/snap/microk8s/common/var/lib/kubelet"
-
-# TODO: Have minio backup here 
+# TODO: Have minio backup here
 defaultBackupStore:
   # -- Endpoint used to access the default backupstore. (Options: "NFS", "CIFS", "AWS", "GCP", "AZURE")
   backupTarget: ~
@@ -15,10 +11,11 @@ defaultBackupStore:
   # -- Number of seconds that Longhorn waits before checking the default backupstore for new backups. The default value is "300". When the value is "0", polling is disabled.
   pollInterval: ~
 
-defaultSettings: 
-  v2DataEngine: true
-  defaultDataPath: /dev/vda 
-  defaultDataLocality: true
+defaultSettings:
+  v1DataEngine: true
+  v2DataEngine: false
+  defaultDataPath: "/mnt/longhorn"
+  defaultDataLocality: "best-effort"
   deletingConfirmationFlag: true
 
 longhornUI:
@@ -27,10 +24,10 @@ longhornUI:
 
 httproute:
   enabled: true
-  parentRefs: 
+  parentRefs:
     - name: traefik
       namespace: traefik
-  hostnames: 
-   - longhorn.example.com
+  hostnames:
+    - longhorn.example.com
   path: /
   pathType: PathPrefix
