@@ -19,6 +19,9 @@ defaultSettings:
   deletingConfirmationFlag: true
   createDefaultDiskLabeledNodes: true
 
+preUpgradeChecker:
+  jobEnabled: false
+
 longhornUI:
   replicas: 1
   affinity: {}
