@@ -17,6 +17,7 @@ defaultSettings:
   defaultDataPath: "/mnt/longhorn"
   defaultDataLocality: "best-effort"
   deletingConfirmationFlag: true
+  createDefaultDiskLabeledNodes: true
 
 longhornUI:
   replicas: 1
