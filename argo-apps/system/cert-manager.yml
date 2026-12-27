@@ -1,19 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cert-manager 
-  namespace: argo
+  name: cert-manager
+  namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   sources:
     - chart: cert-manager
-      repoURL: https://charts.jetstack.io 
+      repoURL: https://charts.jetstack.io
       targetRevision: 1.21.1
       helm:
-        releaseName: cert-manager 
-        valueFiles: 
+        releaseName: cert-manager
+        valueFiles:
           - $values/helm/system/cert-manager.yml
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
@@ -21,14 +21,15 @@ spec:
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
       path: config/system/cert-manager
-      directory: 
+      directory:
         recurse: true
   destination:
     server: "https://kubernetes.default.svc"
-    namespace: cert-manager  
-  syncPolicy: 
-    automated: 
+    namespace: cert-manager
+  syncPolicy:
+    automated:
       prune: true
       selfHeal: true
-    syncOptions: 
+    syncOptions:
       - ServerSideApply=true
+      - CreateNamespace=true

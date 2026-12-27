@@ -2,7 +2,7 @@
 # kind: Application
 # metadata:
 #   name: longhorn
-#   namespace: argo
+#   namespace: argocd
 #   finalizers:
 #     - resources-finalizer.argocd.argoproj.io
 # spec:
@@ -27,3 +27,4 @@
 #       selfHeal: true
 #     syncOptions:
 #       - ServerSideApply=true
+#       - CreateNamespace=true

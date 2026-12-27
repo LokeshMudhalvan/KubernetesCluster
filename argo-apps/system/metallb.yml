@@ -1,19 +1,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: metallb 
-  namespace: argo
+  name: metallb
+  namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   sources:
-    - chart: metallb 
+    - chart: metallb
       repoURL: https://metallb.github.io/metallb
       targetRevision: 0.16.1
       helm:
-        releaseName: metallb 
-        valueFiles: 
+        releaseName: metallb
+        valueFiles:
           - $values/helm/system/metallb.yml
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
@@ -21,12 +21,15 @@ spec:
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
       path: config/system/metallb
-      directory: 
+      directory:
         recurse: true
   destination:
     server: "https://kubernetes.default.svc"
     namespace: metallb
-  syncPolicy: 
-    automated: 
+  syncPolicy:
+    automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

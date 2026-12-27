@@ -2,7 +2,7 @@
 # kind: Application
 # metadata:
 #   name: vault
-#   namespace: argo
+#   namespace: argocd
 #   finalizers:
 #     - resources-finalizer.argocd.argoproj.io
 # spec:
@@ -48,3 +48,4 @@
 #     syncOptions:
 #       - ServerSideApply=true
 #       - RespectIgnoreDifferences=true
+#       - CreateNamespace=true

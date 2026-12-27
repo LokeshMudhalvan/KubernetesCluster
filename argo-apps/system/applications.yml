@@ -1,8 +1,8 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: applications 
-  namespace: argo
+  name: applications
+  namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
@@ -11,12 +11,12 @@ spec:
     repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
     targetRevision: main
     path: argo-apps
-    directory: 
+    directory:
       recurse: true
   destination:
     server: "https://kubernetes.default.svc"
-    namespace: argo
-  syncPolicy: 
-    automated: 
+    namespace: argocd
+  syncPolicy:
+    automated:
       prune: true
       selfHeal: true
