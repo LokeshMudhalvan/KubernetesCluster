@@ -14,7 +14,7 @@ spec:
       helm:
         releaseName: garage
         valueFiles:
-          - $values/helm/system/garagae.yml
+          - $values/helm/system/garage.yml
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
       ref: values
