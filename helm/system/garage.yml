@@ -1,0 +1,47 @@
+garage:
+  replicationFactor: "1"
+
+  # -- Start Garage with `--single-node`, run one StatefulSet replica, and render replication_factor = 1 in the generated garage.toml,
+  # if using garageTomlString or existingConfigMap, set replication_factor = 1 yourself.
+  singleNode: true
+
+  s3:
+    api:
+      bindAddr: "[::]:3900"
+      region: "garage"
+      rootDomain: ".s3.garage.tld"
+    web:
+      bindAddr: "[::]:3902"
+      rootDomain: ".web.garage.tld"
+      index: "index.html"
+  admin:
+    apiBindAddr: "[::]:3903"
+
+  additionalTopLevelConfig: |-
+    data_fsync = true
+
+persistence:
+  enabled: true
+  meta:
+    size: 100Mi
+  data:
+    size: 10Gi
+
+deployment:
+  replicaCount: 1
+
+service:
+  type: ClusterIP
+  s3:
+    api:
+      port: 3900
+    web:
+      port: 3902
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 1024Mi
+  requests:
+    cpu: 100m
+    memory: 512Mi

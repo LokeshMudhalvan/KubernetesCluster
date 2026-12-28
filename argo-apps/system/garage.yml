@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: garage
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - chart: garage
+      repoURL: https://garagehq.deuxfleurs.fr/_helm
+      targetRevision: 0.10.9
+      helm:
+        releaseName: garage
+        valueFiles:
+          - $values/helm/system/garagae.yml
+    - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: garage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true
