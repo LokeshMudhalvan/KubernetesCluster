@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: keycloak
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - chart: keycloakx
+      repoURL: https://codecentric.github.io/helm-charts
+      targetRevision: 7.4.1
+      helm:
+        releaseName: keycloak
+        valueFiles:
+          - $values/helm/system/keycloak.yml
+    - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: keycloak
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - CreateNamespace=true

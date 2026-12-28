@@ -1,0 +1,19 @@
+httpRoute:
+  # HTTPRoute enabled.
+  enabled: true
+  # The Service port targeted by the HTTPRoute, MUST BE AN NUMBER
+  servicePort: 80
+  # Which Gateways this Route is attached to.
+  parentRefs:
+    - name: traefik
+      sectionName: https
+      namespace: traefik
+  # Hostnames matching HTTP header.
+  hostnames:
+    - keycloak.example.com
+  # List of rules and filters applied.
+  rules:
+    - matches:
+      - path:
+          type: PathPrefix
+          value: '{{ tpl .Values.http.relativePath $ | trimSuffix "/" }}/'
