@@ -49,7 +49,8 @@ resources:
     memory: 512Mi
 
 environment:
-  - GARAGE_ADMIN_TOKEN_FILE: /etc/garage/secrets/admin-token
+  - name: GARAGE_ADMIN_TOKEN_FILE
+    value: /etc/garage/secrets/admin-token
 
 extraVolumes:
   - name: admin-token
