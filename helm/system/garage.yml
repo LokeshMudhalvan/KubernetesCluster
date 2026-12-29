@@ -47,3 +47,16 @@ resources:
   requests:
     cpu: 100m
     memory: 512Mi
+
+environment:
+  - GARAGE_ADMIN_TOKEN_FILE: /etc/garage/secrets/admin-token
+
+extraVolumes:
+  - name: admin-token
+    secret:
+      secretName: admin-token
+
+extraVolumeMounts:
+  - name: admin-token
+    mountPath: /etc/garage/secrets/admin-token
+    readOnly: true
