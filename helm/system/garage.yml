@@ -61,4 +61,5 @@ extraVolumes:
 extraVolumeMounts:
   - name: admin-token
     mountPath: /etc/garage/secrets/admin-token
+    subPath: token
     readOnly: true
