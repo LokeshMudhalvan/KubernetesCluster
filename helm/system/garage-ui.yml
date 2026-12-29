@@ -1,0 +1,71 @@
+image:
+  repository: noooste/garage-ui
+  pullPolicy: IfNotPresent
+
+config:
+  server:
+    host: "::"
+    port: 8080
+    environment: "production"
+    domain: "garage-ui.example.com"
+    protocol: "http"
+    root_url: "https://garage-ui.example.com"
+
+  garage:
+    endpoint: "http://garage.garage.svc.cluster.local:3900"
+    region: "garage"
+    admin_endpoint: "http://garage-admin.garage.svc.cluster.local:3903"
+    existingSecret:
+      name: "admin-token"
+      key: "token"
+
+  auth:
+    admin:
+      enabled: true
+      existingSecret:
+        name: "admin-user"
+        key: "password"
+
+    #TODO: Use keycloak later
+    oidc:
+      enabled: false
+      provider_name: "Keycloak"
+      client_id: "garage-ui"
+      client_secret: "your-client-secret"
+      existingSecret:
+        name: ""
+        key: "client-secret"
+      scopes:
+        - openid
+        - email
+        - profile
+      issuer_url: "https://keycloak.example.com/realms/master"
+      # Testing only, keep false in production
+      skip_issuer_check: false
+      skip_expiry_check: false
+      tls_skip_verify: false
+      # Claims to read user info from
+      email_attribute: "email"
+      username_attribute: "preferred_username"
+      name_attribute: "name"
+      # Claim path holding the user's roles, and the roles that grant admin.
+      # admin_role and admin_roles are merged, any match grants admin.
+      role_attribute_path: "resource_access.garage-ui.roles"
+      admin_role: "admin"
+      admin_roles: []
+      # Claim path holding the user's teams. Only needed with
+      # config.access_control below.
+      team_attribute_path: ""
+      # Session cookie
+      session_max_age: 86400 # Seconds (24h)
+      cookie_name: "garage_session"
+      cookie_secure: true
+      cookie_http_only: true
+      cookie_same_site: "lax" # lax, strict, none
+      # Where the provider sends the browser after logout. Defaults to
+      # {root_url}/login. Must be registered with the provider.
+      post_logout_redirect_url: ""
+
+service:
+  type: ClusterIP
+  port: 80

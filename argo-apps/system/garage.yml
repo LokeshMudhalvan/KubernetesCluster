@@ -15,6 +15,13 @@ spec:
         releaseName: garage
         valueFiles:
           - $values/helm/system/garage.yml
+    - chart: garage-ui
+      repoURL: https://helm.noste.dev/
+      targetRevision: 0.15.1
+      helm:
+        releaseName: garage-ui
+        valueFiles:
+          - $values/helm/system/garage-ui.yml
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
       ref: values
