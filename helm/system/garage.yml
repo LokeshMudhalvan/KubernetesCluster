@@ -51,6 +51,8 @@ resources:
 environment:
   - name: GARAGE_ADMIN_TOKEN_FILE
     value: /etc/garage/secrets/admin-token
+  - name: GARAGE_ALLOW_WORLD_READABLE_SECRETS
+    value: true
 
 extraVolumes:
   - name: admin-token
