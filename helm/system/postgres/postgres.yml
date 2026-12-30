@@ -1,0 +1,44 @@
+image:
+  registry: ghcr.io
+  repository: zalando/postgres-operator
+  tag: v2.0.3
+  pullPolicy: "IfNotPresent"
+
+configGeneral:
+  min_instances: 1
+  max_instances: 3
+  workers: 6
+
+configUsers:
+  replication_username: standby
+  super_username: postgres
+
+configKubernetes:
+  enable_finalizers: true
+  enable_readiness_probe: true
+
+configPostgresPodResources:
+  default_cpu_limit: "1"
+  default_cpu_request: 100m
+  default_memory_limit: 500Mi
+  default_memory_request: 100Mi
+  max_cpu_request: "1"
+
+configLogicalBackup:
+  logical_backup_provider: "s3"
+  logical_backup_s3_bucket: "postgres-backups"
+  logical_backup_s3_bucket_prefix: ""
+  logical_backup_s3_endpoint: "http://garage.garage.svc.cluster.local:3900"
+  logical_backup_s3_sse: ""
+  logical_backup_schedule: "30 00 * * *"
+  logical_backup_cronjob_environment_secret: ""
+
+configConnectionPooler:
+  connection_pooler_number_of_instances: 1
+
+resources:
+  limits:
+    memory: 500Mi
+  requests:
+    cpu: 100m
+    memory: 250Mi
