@@ -1,0 +1,19 @@
+apiVersion: "acid.zalan.do/v1"
+kind: postgresql
+metadata:
+  name: dev-postgres-cluster
+  namespace: postgres
+spec:
+  teamId: "dev"
+  volume:
+    size: 20Gi
+  numberOfInstances: 1
+  users:
+    lokesh:
+      - superuser
+      - createdb
+  databases:
+    keycloak: lokesh
+  postgresql:
+    version: "18"
+  enableLogicalBackup: true
