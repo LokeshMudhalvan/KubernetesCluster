@@ -40,7 +40,7 @@ ports:
     exposedPort: 5432
     expose:
       default: true
-    portocol: TCP
+    protocol: TCP
   metrics:
     port: 9100
     exposedPort: 9100
