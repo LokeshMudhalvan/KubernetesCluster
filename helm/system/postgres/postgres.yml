@@ -31,7 +31,7 @@ configLogicalBackup:
   logical_backup_s3_endpoint: "http://garage.garage.svc.cluster.local:3900"
   logical_backup_s3_sse: ""
   logical_backup_schedule: "30 00 * * *"
-  logical_backup_cronjob_environment_secret: ""
+  logical_backup_cronjob_environment_secret: "backup-s3-secret"
 
 configConnectionPooler:
   connection_pooler_number_of_instances: 1
