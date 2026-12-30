@@ -21,6 +21,7 @@ gatewayClass:
 providers:
   kubernetesGateway:
     enabled: true
+    experimentalChannel: true
 
 api:
   dashboard: true
