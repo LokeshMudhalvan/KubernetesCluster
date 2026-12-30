@@ -1,28 +1,28 @@
-image:  
-  tag:  v3.7.10
+image:
+  tag: v3.7.10
   pullPolicy: IfNotPresent
 
 deployment:
   enabled: true
   kind: Deployment
-  replicas: 1  
+  replicas: 1
   terminationGracePeriodSeconds: 60
 
-ingressClass:  
+ingressClass:
   enabled: true
   isDefaultClass: true
 
 gateway:
   enabled: false
 
-gatewayClass:  
+gatewayClass:
   enabled: true
 
 providers:
   kubernetesGateway:
     enabled: true
 
-api:  
+api:
   dashboard: true
 
 ports:
@@ -35,6 +35,12 @@ ports:
     asDefault: true
     port: 8443
     exposedPort: 443
+  dev-postgres:
+    port: 5433
+    exposedPort: 5432
+    expose:
+      default: true
+    portocol: TCP
   metrics:
     port: 9100
     exposedPort: 9100
@@ -47,4 +53,4 @@ service:
 
 accessLog:
   enabled: true
-  format: common 
+  format: common
