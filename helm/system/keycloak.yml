@@ -58,6 +58,10 @@ database:
   database: keycloak
   username: lokesh
 
+proxy:
+  enabled: true
+  mode: xforwarded
+
 extraEnv: |
   - name: KEYCLOAK_ADMIN
     value: admin
