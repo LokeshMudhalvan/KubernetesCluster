@@ -1,19 +1,40 @@
+replicas: 1
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1024Mi"
+  limits:
+    cpu: "500m"
+    memory: "1024Mi"
+
+service:
+  type: ClusterIP
+  httpPort: 80
+  httpsPort: 8443
+
 httpRoute:
-  # HTTPRoute enabled.
   enabled: true
-  # The Service port targeted by the HTTPRoute, MUST BE AN NUMBER
   servicePort: 80
-  # Which Gateways this Route is attached to.
   parentRefs:
     - name: traefik
-      sectionName: https
       namespace: traefik
-  # Hostnames matching HTTP header.
   hostnames:
     - keycloak.example.com
-  # List of rules and filters applied.
   rules:
     - matches:
-      - path:
-          type: PathPrefix
-          value: '{{ tpl .Values.http.relativePath $ | trimSuffix "/" }}/'
+        - path:
+            type: PathPrefix
+            value: '{{ tpl .Values.http.relativePath $ | trimSuffix "/" }}/'
+
+dbchecker:
+  enabled: true
+
+database:
+  existingSecret: db-secret
+  existingSecretKey: password
+  vendor: postgres
+  hostname: dev-postgres-cluster.postgres.svc.cluster.local
+  port: 5432
+  database: keycloak
+  username: lokesh
