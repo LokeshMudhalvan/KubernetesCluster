@@ -1,7 +1,3 @@
-image:
-  tag: v3.7.10
-  pullPolicy: IfNotPresent
-
 deployment:
   enabled: true
   kind: Deployment
