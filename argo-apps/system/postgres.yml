@@ -15,6 +15,13 @@ spec:
         releaseName: postgres
         valueFiles:
           - $values/helm/system/postgres/postgres.yml
+    - chart: postgres-operator-ui
+      repoURL: https://opensource.zalando.com/postgres-operator/charts/postgres-operator-ui
+      targetRevision: 2.0.3
+      helm:
+        releaseName: postgres-ui
+        valueFiles:
+          - $values/helm/system/postgres/postgres-ui.yml
     - repoURL: https://github.com/LokeshMudhalvan/KubernetesCluster.git
       targetRevision: main
       ref: values

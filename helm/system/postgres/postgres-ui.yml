@@ -1,0 +1,25 @@
+replicaCount: 1
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 200Mi
+  requests:
+    cpu: 100m
+    memory: 100Mi
+
+# configure UI ENVs
+envs:
+  # IMPORTANT: While operator chart and UI chart are independent, this is the interface between
+  # UI and operator API. Insert the service name of the operator API here!
+  appUrl: "http://localhost:8081"
+  operatorApiUrl: "http://postgres-postgres-operator.postgres.svc.cluster.local:8080"
+  operatorClusterNameLabel: "cluster-name"
+  resourcesVisible: "False"
+  targetNamespace: "*"
+  teams:
+    - "dev"
+
+service:
+  type: "ClusterIP"
+  port: "80"
