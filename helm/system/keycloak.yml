@@ -33,6 +33,18 @@ httpRoute:
         - path:
             type: PathPrefix
             value: '{{ tpl .Values.http.relativePath $ | trimSuffix "/" }}/'
+  console:
+    enabled: true
+    parentRefs:
+      - name: traefik
+        namespace: traefik
+    hostnames:
+      - keycloak.example.com
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: '{{ tpl .Values.http.relativePath $ | trimSuffix "/" }}/admin'
 
 dbchecker:
   enabled: true
